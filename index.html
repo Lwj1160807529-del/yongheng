@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>给你的一份惊喜</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#05010f;
+    font-family:"Microsoft YaHei";
+    color:white;
+}
+
+/* 星空 */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:shine 2s infinite alternate;
+}
+
+@keyframes shine{
+    from{opacity:.2}
+    to{opacity:1}
+}
+
+/* 流星 */
+.shooting{
+    position:absolute;
+    width:120px;
+    height:2px;
+    background:linear-gradient(90deg,white,transparent);
+    transform:rotate(-45deg);
+    animation:shoot 3s linear infinite;
+}
+
+@keyframes shoot{
+    0%{
+        left:100%;
+        top:10%;
+        opacity:1;
+    }
+    100%{
+        left:-20%;
+        top:80%;
+        opacity:0;
+    }
+}
+
+
+/* 中心按钮 */
+.start{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.start h2{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+button{
+    padding:15px 45px;
+    border-radius:50px;
+    border:none;
+    background:#ff3b81;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 0 30px #ff3b81;
+    transition:.5s;
+}
+
+button:hover{
+    transform:scale(1.15);
+}
+
+
+/* 信封 */
+.letter{
+    position:absolute;
+    width:420px;
+    max-width:90%;
+    padding:45px;
+    background:linear-gradient(135deg,#fff0f5,#ffd6e8);
+    color:#d6336c;
+    border-radius:20px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(0);
+    text-align:center;
+    box-shadow:0 0 50px #ff69a6;
+    transition:1.5s;
+}
+
+.letter.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.letter h1{
+    font-size:35px;
+    margin-bottom:25px;
+}
+
+.letter p{
+    font-size:20px;
+    line-height:2;
+}
+
+
+/* 爆炸爱心 */
+.heart{
+    position:absolute;
+    font-size:30px;
+    animation:fly 3s forwards;
+}
+
+@keyframes fly{
+    from{
+        left:50%;
+        top:50%;
+        opacity:1;
+    }
+    to{
+        left:var(--x);
+        top:var(--y);
+        opacity:0;
+        transform:rotate(720deg);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="start" id="start">
+    <h2>✨ 有一份礼物想送给你 ✨</h2>
+    <button onclick="openGift()">打开惊喜</button>
+</div>
+
+
+<div class="letter" id="letter">
+
+<h1>❤️ 给最特别的你</h1>
+
+<p>
+如果星星会说话，<br>
+它一定会告诉你：<br><br>
+
+你是我遇见过<br>
+最温柔的光。<br><br>
+
+愿未来每一天，<br>
+都有笑容陪伴你，<br>
+都有幸福拥抱你。<br><br>
+
+—— 永远珍惜你的人 ❤️
+</p>
+
+</div>
+
+
+<script>
+
+//生成星星
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(s);
+}
+
+
+//流星
+setInterval(()=>{
+    let m=document.createElement("div");
+    m.className="shooting";
+    m.style.top=Math.random()*40+"%";
+    document.body.appendChild(m);
+
+    setTimeout(()=>{
+        m.remove();
+    },3000);
+
+},1500);
+
+
+//打开礼物
+function openGift(){
+
+    document.getElementById("start").style.display="none";
+
+    setTimeout(()=>{
+        document.getElementById("letter")
+        .classList.add("show");
+    },800);
+
+
+    //爱心爆炸
+    for(let i=0;i<80;i++){
+
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+
+        h.style.setProperty("--x",
+        Math.random()*100+"vw");
+
+        h.style.setProperty("--y",
+        Math.random()*100+"vh");
+
+        h.style.animationDelay=
+        Math.random()+"s";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
+
